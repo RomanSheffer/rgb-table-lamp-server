@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import rgb.lamp.pet.dto.LampDto;
-import rgb.lamp.pet.exceptions.CustomException;
+import rgb.lamp.pet.dto.LampStatusDto;
 import rgb.lamp.pet.service.LampWebClient;
 
 @Slf4j
@@ -29,44 +29,31 @@ public class InternetController {
 
     }
 
-    @PostMapping
+    @PostMapping("/{lampId}")
     @Operation(summary = "изменить состояние лампы", description = "меняет  текущие цвета RGB и статус горения вкл/выкл")
-    public ResponseEntity<String> internetDataForLamp(@Valid @RequestBody LampDto lampDto) {
+    public ResponseEntity<String> internetDataForLamp(@Valid @RequestBody LampDto lampDto, @PathVariable int lampId) {
 
-        try {
-            log.info("Принимаем json данные ");
+        log.info("InternetController - изменение состояния лампы - internetDataForLamp   ");
 
-            lampWebClient.sendColor(lampDto);
+        lampWebClient.sendColor(lampId, lampDto);
 
-            return ResponseEntity
-                    .status(HttpStatus.OK)
-                    .body("успешно");
-
-        } catch (Exception e) {
-
-            throw new CustomException("не удалось получить данные от лампы", e, HttpStatus.BAD_GATEWAY);
-        }
-
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body("успешно");
     }
 
     @GetMapping("/status")
     @Operation(summary = "Получить состояние лампы", description = "Возвращает текущие цвета RGB и статус вкл/выкл ")
-    public ResponseEntity<LampDto> checkingStatus(){
+    public ResponseEntity<LampStatusDto> checkingStatus() {
 
-        log.info("запрос состояния лампы");
+        log.info("InternetController - запрос состояния лампы checkingStatus ");
 
-        try {
-            LampDto lampResponse = lampWebClient.getStatus();
+            LampStatusDto lampResponse = lampWebClient.getStatus();
 
             return ResponseEntity
                     .status(HttpStatus.OK)
                     .body(lampResponse);
-
-        }catch (Exception e){
-            log.error("не удалось проверить статус лампы", e);
-            throw new CustomException("Ошибка получения состояния лампы", e, HttpStatus.BAD_GATEWAY);
-        }
-
     }
+
 
 }
