@@ -1,16 +1,17 @@
 package rgb.lamp.pet.dto;
 
-
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import java.time.Instant;
+import java.util.Map;
 
-@Getter
-@AllArgsConstructor
-public class CustomExceptionDto {
+public record CustomExceptionDto(
 
-    private Instant dateTime;
-    private String status;
-    private String message;
+        Instant dateTime,
+        Integer status,
+        String message,
+        Map<String, String> validationErrorMap
+) {
+    public CustomExceptionDto(Instant dateTime, int status, String message){
+        this(dateTime,status,message, null);
+    }
 
 }
