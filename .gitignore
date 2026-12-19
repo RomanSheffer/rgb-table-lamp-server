@@ -41,3 +41,4 @@ build/
 # Secrets
 .env
 .env.local
+/firmware/iot-rgb-server-wifi-lamp-pet-doce/secrets.h

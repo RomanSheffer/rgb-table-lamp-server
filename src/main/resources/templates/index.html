@@ -5,22 +5,19 @@
   <meta charset="utf-8">
   <title>RGB Ночник</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="generator" content="Google Web Designer 16.4.1.0219">
-
-  <style id="gwd-text-style">
-    p, h1, h2, h3 { margin: 0px; }
-  </style>
 
   <style>
+    p, h1, h2, h3 { margin: 0px; }
+
     html, body {
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       margin: 0px;
       padding: 0px;
     }
 
     body {
-      background-image: -webkit-radial-gradient(center center, circle cover, rgb(84, 86, 130) 5%, rgb(48, 114, 132) 100%);
+      background-image: radial-gradient(circle at center, rgb(84, 86, 130) 5%, rgb(48, 114, 132) 100%);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -34,67 +31,226 @@
       flex-direction: column;
       align-items: center;
       width: 100%;
-      max-width: 400px;
-      background: rgba(0, 0, 0, 0.25);
+      max-width: 440px;
+      background: rgba(0, 0, 0, 0.28);
       padding: 25px;
       border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
       backdrop-filter: blur(4px);
+      font-family: "Courier New", monospace;
     }
 
-    .gwd-p-1vg4 {
-      font-family: "Courier New", monospace;
+    .title {
       color: rgb(56, 183, 183);
       font-size: 22px;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 22px;
+    }
+
+    .lamp-card {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px 6px;
+      margin-bottom: 16px;
+    }
+
+    .lamp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .color-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background-color: rgb(0, 0, 0);
     }
 
     .control-row {
       display: flex;
       align-items: center;
       width: 100%;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
+      gap: 10px;
     }
 
     .color-label {
-      font-family: "Courier New", monospace;
-      width: 80px;
-      font-size: 24px;
+      width: 68px;
+      font-size: 18px;
       font-weight: bold;
     }
+
     .red-label { color: rgb(208, 54, 28); }
     .green-label { color: rgb(77, 194, 89); }
     .blue-label { color: rgb(78, 105, 229); }
+    .fade-label { color: rgb(235, 210, 120); font-size: 15px; width: 92px; }
 
     .slider-input {
       flex: 1;
-      height: 24px;
+      height: 22px;
       cursor: pointer;
     }
+
+    .value-badge {
+      width: 38px;
+      text-align: right;
+      color: #e6e6e6;
+      font-size: 14px;
+    }
+
+    .fade-input {
+      width: 110px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+      text-align: right;
+    }
+
+    .fade-unit {
+      color: #d8d8d8;
+      font-size: 14px;
+    }
+    .modes-card {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .modes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .btn-save-mode {
+      padding: 6px 12px;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      font-weight: bold;
+      color: #000000;
+      background-color: rgb(56, 183, 183);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn-save-mode:hover {
+      opacity: 0.9;
+    }
+
+    .btn-save-mode:active {
+      transform: scale(0.95);
+    }
+
+    .modes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-item {
+      flex: 1 1 calc(50% - 8px);
+      min-width: 110px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .mode-preset-btn {
+      flex: 1;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      font-weight: bold;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+
+    .btn-delete-mode {
+      width: 34px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 100, 100, 0.5);
+      background: rgba(200, 40, 40, 0.45);
+      color: #ffffff;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-delete-mode:hover {
+      background: rgba(220, 40, 40, 0.85);
+    }
+
+    .btn-delete-mode:active {
+      transform: scale(0.92);
+    }
+
+
+    .mode-preset-btn:hover {
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+    }
+
+    .mode-preset-btn:active {
+      transform: scale(0.95);
+    }
+
+    .modes-empty {
+      color: #bbbbbb;
+      font-size: 13px;
+      text-align: center;
+      width: 100%;
+      padding: 4px 0;
+    }
+
 
     .buttons-block {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 15px;
+      gap: 12px;
       width: 100%;
-      margin-top: 15px;
+      margin-top: 8px;
     }
 
-    .gwd-button-1vot {
+    .btn-main {
       width: 100%;
-      max-width: 200px;
-      height: 60px;
+      max-width: 220px;
+      height: 54px;
       font-family: "Courier New", monospace;
-      font-size: 23px;
+      font-size: 20px;
       cursor: pointer;
       border-radius: 8px;
       border: none;
       transition: background-color 0.4s, transform 0.1s, box-shadow 0.4s, opacity 0.4s;
     }
 
-    .gwd-button-1vot:disabled {
+    .btn-main:disabled {
       background-color: #555555 !important;
       color: #aaaaaa !important;
       border: 2px solid #333333 !important;
@@ -103,12 +259,12 @@
       opacity: 0.6;
     }
 
-    .gwd-button-1cnm {
+    .btn-check {
       width: 100%;
       max-width: 250px;
-      height: 45px;
+      height: 44px;
       font-family: "Courier New", monospace;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
       border-radius: 6px;
       border: 1px solid #ccc;
@@ -117,11 +273,10 @@
     }
 
     #lamp_status_label {
-      font-family: "Courier New", monospace;
-      font-size: 16px;
+      font-size: 15px;
       color: #ffffff;
       text-align: center;
-      margin-top: 10px;
+      margin-top: 4px;
     }
   </style>
 </head>
@@ -130,75 +285,177 @@
 
 <div class="app-container">
 
-  <h1 class="gwd-p-1vg4">HTML страничка для RGB ночника</h1>
+  <h1 class="title">RGB ночник (2 канала)</h1>
 
-  <div class="control-row">
-    <span class="color-label red-label">RED</span>
-    <input type="range" id="range_red" value="50" min="0" max="100" step="1" class="slider-input">
+  <div class="lamp-card">
+    <div class="lamp-header">
+      <span>Диод 1</span>
+      <span id="dot_1" class="color-dot"></span>
+    </div>
+    <div class="control-row">
+      <span class="color-label red-label">RED</span>
+      <input type="range" id="r1" value="0" min="0" max="255" step="1" class="slider-input">
+      <span id="r1_val" class="value-badge">0</span>
+    </div>
+    <div class="control-row">
+      <span class="color-label green-label">GREEN</span>
+      <input type="range" id="g1" value="0" min="0" max="255" step="1" class="slider-input">
+      <span id="g1_val" class="value-badge">0</span>
+    </div>
+    <div class="control-row">
+      <span class="color-label blue-label">BLUE</span>
+      <input type="range" id="b1" value="0" min="0" max="255" step="1" class="slider-input">
+      <span id="b1_val" class="value-badge">0</span>
+    </div>
+    <div class="control-row">
+      <span class="color-label fade-label">Плавность</span>
+      <input type="number" id="fade_1" value="600" min="0" max="60000" step="100" class="fade-input">
+      <span class="fade-unit">мс</span>
+    </div>
   </div>
 
-  <div class="control-row">
-    <span class="color-label green-label">GREEN</span>
-    <input type="range" id="range_green" value="50" min="0" max="100" step="1" class="slider-input">
+  <div class="lamp-card">
+    <div class="lamp-header">
+      <span>Диод 2</span>
+      <span id="dot_2" class="color-dot"></span>
+    </div>
+    <div class="control-row">
+      <span class="color-label red-label">RED</span>
+      <input type="range" id="r2" value="0" min="0" max="255" step="1" class="slider-input">
+      <span id="r2_val" class="value-badge">0</span>
+    </div>
+    <div class="control-row">
+      <span class="color-label green-label">GREEN</span>
+      <input type="range" id="g2" value="0" min="0" max="255" step="1" class="slider-input">
+      <span id="g2_val" class="value-badge">0</span>
+    </div>
+    <div class="control-row">
+      <span class="color-label blue-label">BLUE</span>
+      <input type="range" id="b2" value="0" min="0" max="255" step="1" class="slider-input">
+      <span id="b2_val" class="value-badge">0</span>
+    </div>
+    <div class="control-row">
+      <span class="color-label fade-label">Плавность</span>
+      <input type="number" id="fade_2" value="1800" min="0" max="60000" step="100" class="fade-input">
+      <span class="fade-unit">мс</span>
+    </div>
   </div>
 
-  <div class="control-row">
-    <span class="color-label blue-label">BLUE</span>
-    <input type="range" id="range_blue" value="50" min="0" max="100" step="1" class="slider-input">
+  <div class="modes-card">
+    <div class="modes-header">
+      <span>Режимы</span>
+      <button id="button_save_mode" class="btn-save-mode">+ Сохранить</button>
+    </div>
+    <div id="modes_list" class="modes-grid">
+      <div class="modes-empty">Загрузка режимов...</div>
+    </div>
   </div>
+
 
   <div class="buttons-block">
-    <button id="button_active" class="gwd-button-1vot" disabled>Ожидание...</button>
-    <button id="button_avaiable" class="gwd-button-1cnm">Проверить состояние</button>
+    <button id="button_active" class="btn-main" disabled>Ожидание...</button>
+    <button id="button_available" class="btn-check">Проверить состояние</button>
+    <div id="lamp_status_label">Статус: неизвестно</div>
   </div>
 
 </div>
 
 <script>
-  const redSlider = document.getElementById('range_red');
-  const greenSlider = document.getElementById('range_green');
-  const blueSlider = document.getElementById('range_blue');
   const button = document.getElementById('button_active');
-  const btnCheck = document.getElementById('button_avaiable');
-  const buttonsBlock = document.querySelector('.buttons-block');
+  const btnCheck = document.getElementById('button_available');
+  const btnSaveMode = document.getElementById('button_save_mode');
+  const modesList = document.getElementById('modes_list');
+  const statusText = document.getElementById('lamp_status_label');
+  const lampIds = Array.of(1, 2);
+
+  const lamps = {
+    1: {
+      r: document.getElementById('r1'),
+      g: document.getElementById('g1'),
+      b: document.getElementById('b1'),
+      rVal: document.getElementById('r1_val'),
+      gVal: document.getElementById('g1_val'),
+      bVal: document.getElementById('b1_val'),
+      dot: document.getElementById('dot_1'),
+      fade: document.getElementById('fade_1'),
+      timer: null
+    },
+    2: {
+      r: document.getElementById('r2'),
+      g: document.getElementById('g2'),
+      b: document.getElementById('b2'),
+      rVal: document.getElementById('r2_val'),
+      gVal: document.getElementById('g2_val'),
+      bVal: document.getElementById('b2_val'),
+      dot: document.getElementById('dot_2'),
+      fade: document.getElementById('fade_2'),
+      timer: null
+    }
+  };
 
   let isLampActive = false;
   let isWorking = false;
   let hasConnection = false;
-  let debounceTimeout = null;
 
-  button.style.transition = 'background-color 0.4s, transform 0.1s, box-shadow 0.4s';
+  function getFadeMs(id) {
+    const parsed = parseInt(lamps[id].fade.value, 10);
+    if (Number.isNaN(parsed) || parsed < 0) return 0;
+    return Math.min(parsed, 60000);
+  }
 
-  const statusText = document.createElement('div');
-  statusText.id = 'lamp_status_label';
-  statusText.innerText = 'Статус: неизвестно';
-  buttonsBlock.appendChild(statusText);
+  function buildLampPayload(id, overrideRgb = null) {
+    const l = lamps[id];
+    return {
+      r: overrideRgb ? overrideRgb.r : parseInt(l.r.value, 10),
+      g: overrideRgb ? overrideRgb.g : parseInt(l.g.value, 10),
+      b: overrideRgb ? overrideRgb.b : parseInt(l.b.value, 10),
+      fadeMs: getFadeMs(id)
+    };
+  }
 
-  function updateBackgroundColor() {
-    const rBytes = Math.round(redSlider.value * 2.55);
-    const gBytes = Math.round(greenSlider.value * 2.55);
-    const bBytes = Math.round(blueSlider.value * 2.55);
+  function hasAnyBrightness() {
+    return lampIds.some(id => {
+      const l = lamps[id];
+      return (
+              parseInt(l.r.value, 10) +
+              parseInt(l.g.value, 10) +
+              parseInt(l.b.value, 10)
+      ) > 0;
+    });
+  }
 
-    if (isLampActive && hasConnection) {
-      document.body.style.backgroundImage = 'none';
-      document.body.style.backgroundColor = `rgb(${rBytes}, ${gBytes}, ${bBytes})`;
+  function updatePreviews() {
+    lampIds.forEach(id => {
+      const l = lamps[id];
+      const r = parseInt(l.r.value, 10);
+      const g = parseInt(l.g.value, 10);
+      const b = parseInt(l.b.value, 10);
+      l.rVal.innerText = r;
+      l.gVal.innerText = g;
+      l.bVal.innerText = b;
+      l.dot.style.backgroundColor = 'rgb(' + r + ', ' + g + ', ' + b + ')';
+    });
+
+    if (isLampActive && hasConnection && isWorking) {
+      const c1 = 'rgb(' + lamps[1].r.value + ', ' + lamps[1].g.value + ', ' + lamps[1].b.value + ')';
+      const c2 = 'rgb(' + lamps[2].r.value + ', ' + lamps[2].g.value + ', ' + lamps[2].b.value + ')';
+      document.body.style.backgroundImage = 'linear-gradient(135deg, ' + c1 + ', ' + c2 + ')';
     } else {
-      document.body.style.backgroundImage = '-webkit-radial-gradient(center center, circle cover, rgb(84, 86, 130) 5%, rgb(48, 114, 132) 100%)';
+      document.body.style.backgroundImage = 'radial-gradient(circle at center, rgb(84, 86, 130) 5%, rgb(48, 114, 132) 100%)';
     }
   }
 
   function updateButtonUI() {
     if (hasConnection) {
       button.disabled = false;
+      button.innerText = isWorking ? 'Выключить всё' : 'Включить всё';
       if (isWorking) {
-        button.innerText = 'вкл/выкл';
         button.style.backgroundColor = '#4dff4d';
         button.style.color = '#000000';
         button.style.border = '2px solid #00cc00';
         button.style.boxShadow = '0 0 15px rgba(77, 255, 77, 0.6)';
         statusText.innerText = 'Статус: Лампа включена';
       } else {
-        button.innerText = 'вкл/выкл';
         button.style.backgroundColor = '#ff4d4d';
         button.style.color = '#ffffff';
         button.style.border = '2px solid #cc0000';
@@ -210,59 +467,186 @@
       button.innerText = 'Нет связи';
       statusText.innerText = 'Статус: Ошибка подключения';
     }
-    updateBackgroundColor();
+    updatePreviews();
   }
 
-  function sendDataToBackend() {
+  function sendLampColor(id, overrideRgb = null) {
     if (!hasConnection) return;
 
-    const payload = {
-      r: parseInt(redSlider.value),
-      g: parseInt(greenSlider.value),
-      b: parseInt(blueSlider.value),
-      isActive: isLampActive,
-      isWorking: isWorking
-    };
+    const payload = buildLampPayload(id, overrideRgb);
 
-    fetch('/api/lamp', {
+    return fetch('/api/lamp/' + id, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     })
             .then(response => {
-              if (!response.ok) console.error('Ошибка отправки пакета данных');
+              if (!response.ok) console.error('Ошибка отправки для диода ' + id);
             })
             .catch(error => {
-              console.error('Критическая ошибка сети:', error);
+              console.error('Ошибка сети:', error);
               hasConnection = false;
               updateButtonUI();
             });
   }
 
-  function onSliderChangeDebounced() {
-    updateBackgroundColor();
-
-    clearTimeout(debounceTimeout);
-
-    debounceTimeout = setTimeout(() => {
-      sendDataToBackend();
-    }, 100);
+  function applyDtoToSliders(id, dto) {
+    if (!dto) return;
+    if (dto.r !== undefined) lamps[id].r.value = dto.r;
+    if (dto.g !== undefined) lamps[id].g.value = dto.g;
+    if (dto.b !== undefined) lamps[id].b.value = dto.b;
+    if (dto.fadeMs !== undefined) lamps[id].fade.value = dto.fadeMs;
   }
 
-  redSlider.addEventListener('input', onSliderChangeDebounced);
-  greenSlider.addEventListener('input', onSliderChangeDebounced);
-  blueSlider.addEventListener('input', onSliderChangeDebounced);
+  function applyMode(mode) {
+    applyDtoToSliders(1, mode.lamp1);
+    applyDtoToSliders(2, mode.lamp2);
+    isWorking = hasAnyBrightness();
+    updateButtonUI();
+
+    if (hasConnection) {
+      sendLampColor(1);
+      sendLampColor(2);
+    }
+  }
+
+  function renderModes(modes) {
+    modesList.innerHTML = '';
+
+    if (!Array.isArray(modes) || modes.length === 0) {
+      modesList.innerHTML = '<div class="modes-empty">Нет сохранённых режимов</div>';
+      return;
+    }
+
+    modes.forEach((mode, index) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'mode-item';
+
+      const btn = document.createElement('button');
+      btn.className = 'mode-preset-btn';
+      btn.innerText = 'Режим #' + (index + 1);
+
+      const l1 = mode.lamp1 || { r: 0, g: 0, b: 0 };
+      const l2 = mode.lamp2 || { r: 0, g: 0, b: 0 };
+      const c1 = 'rgb(' + l1.r + ', ' + l1.g + ', ' + l1.b + ')';
+      const c2 = 'rgb(' + l2.r + ', ' + l2.g + ', ' + l2.b + ')';
+      btn.style.backgroundImage = 'linear-gradient(135deg, ' + c1 + ', ' + c2 + ')';
+      btn.addEventListener('click', () => applyMode(mode));
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'btn-delete-mode';
+      delBtn.innerText = '×';
+      delBtn.title = 'Удалить режим';
+      delBtn.addEventListener('click', () => deleteMode(mode.id));
+
+      wrapper.appendChild(btn);
+      wrapper.appendChild(delBtn);
+      modesList.appendChild(wrapper);
+    });
+
+  }
+  function deleteMode(id) {
+    fetch('/api/modes/' + id, {
+      method: 'DELETE'
+    })
+            .then(res => {
+              if (!res.ok) throw new Error('Ошибка удаления режима');
+              loadModes();
+            })
+            .catch(error => console.error('Ошибка удаления:', error));
+  }
+
+  function loadModes() {
+    fetch('/api/modes')
+            .then(res => {
+              if (!res.ok) throw new Error('Ошибка загрузки режимов');
+              return res.json();
+            })
+            .then(modes => renderModes(modes))
+            .catch(error => {
+              console.error('Ошибка загрузки режимов:', error);
+              modesList.innerHTML = '<div class="modes-empty">Не удалось загрузить режимы</div>';
+            });
+  }
+
+  function saveCurrentMode() {
+    const originalText = btnSaveMode.innerText;
+    btnSaveMode.disabled = true;
+    btnSaveMode.innerText = 'Сохранение...';
+
+    const payload = {
+      lamp1: buildLampPayload(1),
+      lamp2: buildLampPayload(2),
+      isActive: isLampActive,
+      isWorking: isWorking
+    };
+
+    fetch('/api/modes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+            .then(res => {
+              if (!res.ok) throw new Error('Ошибка сохранения режима');
+              btnSaveMode.innerText = 'Сохранено!';
+              loadModes();
+            })
+            .catch(error => {
+              console.error('Ошибка сохранения:', error);
+              btnSaveMode.innerText = 'Ошибка!';
+            })
+            .finally(() => {
+              setTimeout(() => {
+                btnSaveMode.disabled = false;
+                btnSaveMode.innerText = originalText;
+              }, 1000);
+            });
+  }
+
+  btnSaveMode.addEventListener('click', saveCurrentMode);
+
+  lampIds.forEach(id => {
+    const l = lamps[id];
+    Array.of(l.r, l.g, l.b).forEach(slider => {
+      slider.addEventListener('input', () => {
+        isWorking = hasAnyBrightness();
+        updateButtonUI();
+
+        clearTimeout(l.timer);
+        l.timer = setTimeout(() => {
+          sendLampColor(id);
+        }, 100);
+      });
+    });
+
+    l.fade.addEventListener('change', () => {
+      sendLampColor(id);
+    });
+  });
 
   button.addEventListener('click', () => {
     if (!hasConnection) return;
 
     isWorking = !isWorking;
     button.style.transform = 'scale(0.95)';
-    setTimeout(() => button.style.transform = 'scale(1)', 100);
+    setTimeout(() => { button.style.transform = 'scale(1)'; }, 100);
+
+    if (isWorking) {
+      if (!hasAnyBrightness()) {
+        lampIds.forEach(id => {
+          lamps[id].r.value = 255;
+          lamps[id].g.value = 140;
+          lamps[id].b.value = 40;
+        });
+      }
+      sendLampColor(1);
+      sendLampColor(2);
+    } else {
+      sendLampColor(1, { r: 0, g: 0, b: 0 });
+      sendLampColor(2, { r: 0, g: 0, b: 0 });
+    }
+
     updateButtonUI();
-    sendDataToBackend();
   });
 
   function checkLampStatus(isAuto = false) {
@@ -279,37 +663,32 @@
             })
             .then(state => {
               hasConnection = true;
-              isLampActive = state.isActive;
-              isWorking = state.isWorking;
+              isLampActive = Boolean(state.isActive);
+              isWorking = Boolean(state.isWorking);
 
-              if(state.r !== undefined) redSlider.value = state.r;
-              if(state.g !== undefined) greenSlider.value = state.g;
-              if(state.b !== undefined) blueSlider.value = state.b;
-
-              if (!isAuto) {
-                btnCheck.innerText = 'Проверить состояние';
-                btnCheck.style.backgroundColor = '#fff';
-                btnCheck.style.color = '#000';
-              }
+              applyDtoToSliders(1, state.lamp1);
+              applyDtoToSliders(2, state.lamp2);
               updateButtonUI();
             })
             .catch(error => {
-              console.error('Ошибка опроса:', error);
+              console.error('Ошибка проверки статуса:', error);
               hasConnection = false;
-              if (!isAuto) {
-                btnCheck.innerText = 'Ошибка!';
-                btnCheck.style.backgroundColor = '#ff4d4d';
-                btnCheck.style.color = '#fff';
-              }
               updateButtonUI();
+            })
+            .finally(() => {
+              if (!isAuto) {
+                btnCheck.innerText = 'Проверить состояние';
+                btnCheck.style.backgroundColor = '#ffffff';
+                btnCheck.style.color = '#000000';
+              }
             });
   }
 
   btnCheck.addEventListener('click', () => checkLampStatus(false));
   checkLampStatus(true);
-
-  setInterval(() => checkLampStatus(true), 5000);
+  loadModes();
 </script>
+
 
 </body>
 </html>
